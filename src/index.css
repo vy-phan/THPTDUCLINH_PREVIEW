@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite; /* Tăng thời gian animation để chạy chậm hơn */
+}
+.animate-marquee2 {
+  /* Khối thứ hai bắt đầu ngay sau khối thứ nhất */
+  animation: marquee 40s linear infinite;
+  animation-delay: -20s; /* Bắt đầu animation từ giữa chừng */
+}
+
+/* 
+  Trong trường hợp một số trình duyệt không hỗ trợ animation-delay âm,
+  sử dụng một animation khác cho khối thứ hai là cách an toàn nhất.
+*/
+@keyframes marquee2-alt {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0%); }
+}
+.animate-marquee2 {
+   animation: marquee2-alt 40s linear infinite;
+}
